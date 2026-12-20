@@ -1316,3 +1316,178 @@ img {
     margin-bottom: 48px;
   }
 }
+
+/* ============================================
+   Floating Like Widget
+   ============================================ */
+
+.like-widget {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 950;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.lightbox-open .like-widget {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.95);
+}
+
+.like-float-layer {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 220px;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(253, 246, 240, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(196, 92, 92, 0.28);
+  box-shadow: 0 8px 24px rgba(45, 52, 54, 0.12), 0 2px 6px rgba(196, 92, 92, 0.1);
+  color: var(--dark);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background 0.22s ease;
+}
+
+.like-btn:hover {
+  background: rgba(253, 246, 240, 0.98);
+  border-color: rgba(196, 92, 92, 0.55);
+  box-shadow: 0 10px 28px rgba(196, 92, 92, 0.2), 0 2px 8px rgba(212, 165, 116, 0.2);
+  transform: translateY(-2px);
+}
+
+.like-btn:active {
+  transform: scale(0.94);
+}
+
+.like-btn:focus-visible {
+  outline: 2px solid var(--qian);
+  outline-offset: 3px;
+}
+
+.like-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--qian);
+  flex-shrink: 0;
+  transform-origin: center 72%;
+  transition: color 0.2s ease;
+}
+
+.like-btn.is-popping .like-icon {
+  animation: likeThumbPop 0.36s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.like-count {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--dark);
+  font-variant-numeric: tabular-nums;
+  min-width: 1.1em;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.like-btn.is-popping .like-count {
+  color: var(--qian);
+}
+
+.like-float-text {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--qian-dark);
+  background: rgba(253, 246, 240, 0.94);
+  border: 1px solid rgba(212, 165, 116, 0.48);
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(45, 52, 54, 0.1);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: likeFloatUp var(--float-dur, 1150ms) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.like-float-text.tone-nan {
+  color: var(--nan-dark);
+  border-color: rgba(196, 92, 92, 0.3);
+}
+
+@keyframes likeThumbPop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.32) rotate(-14deg); }
+  70% { transform: scale(0.94) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes likeFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), 6px, 0) scale(0.86);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(var(--tx, 0px), -10px, 0) scale(1);
+  }
+  72% {
+    opacity: 0.94;
+    transform: translate3d(calc(var(--tx, 0px) + var(--drift, 0px)), -48px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tx, 0px) + var(--drift, 0px)), -74px, 0) scale(0.96);
+  }
+}
+
+@media (max-width: 768px) {
+  .like-widget {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .like-btn {
+    padding: 10px 15px;
+    gap: 7px;
+  }
+
+  .like-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .like-count {
+    font-size: 0.9rem;
+  }
+
+  .like-float-text {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+  }
+}
